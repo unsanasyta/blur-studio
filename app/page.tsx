@@ -880,83 +880,50 @@ export default function Home() {
           </div>
 
           {/* ACTION BUTTONS */}
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          {(active || fileName) && (
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              {active && mode === "photo" && (
+                <button
+                  type="button"
+                  onClick={downloadPhoto}
+                  className="flex cursor-pointer items-center gap-2 rounded-xl border border-neutral-700 px-5 py-3 text-sm hover:bg-neutral-800"
+                >
+                  <Download size={17} />
+                  Download Photo
+                </button>
+              )}
 
-            {mode !== "webcam" && (
-              <button
-                type="button"
-                disabled={loading || recording}
-                onClick={() => fileRef.current?.click()}
-                className="flex cursor-pointer items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-black hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <Upload size={17} />
+              {active && mode !== "photo" && (
+                <button
+                  type="button"
+                  onClick={
+                    recording
+                      ? stopRecording
+                      : startRecording
+                  }
+                  className="flex cursor-pointer items-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-medium text-white hover:bg-red-500"
+                >
+                  {recording ? (
+                    <Square size={16} />
+                  ) : (
+                    <Circle size={16} />
+                  )}
 
-                {mode === "photo"
-                  ? "Upload Photo"
-                  : "Upload Video"}
-              </button>
-            )}
+                  {recording
+                    ? "Stop & Download"
+                    : mode === "video"
+                      ? "Export Video"
+                      : "Record Webcam"}
+                </button>
+              )}
 
-            {mode === "webcam" && (
-              <button
-                type="button"
-                disabled={loading}
-                onClick={
-                  active
-                    ? resetMedia
-                    : startCamera
-                }
-                className="flex cursor-pointer items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-black hover:bg-neutral-200 disabled:opacity-50"
-              >
-                <Camera size={17} />
-
-                {active
-                  ? "Stop Camera"
-                  : "Start Camera"}
-              </button>
-            )}
-
-            {active && mode === "photo" && (
-              <button
-                type="button"
-                onClick={downloadPhoto}
-                className="flex cursor-pointer items-center gap-2 rounded-xl border border-neutral-700 px-5 py-3 text-sm hover:bg-neutral-800"
-              >
-                <Download size={17} />
-                Download Photo
-              </button>
-            )}
-
-            {active && mode !== "photo" && (
-              <button
-                type="button"
-                onClick={
-                  recording
-                    ? stopRecording
-                    : startRecording
-                }
-                className="flex cursor-pointer items-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-medium text-white hover:bg-red-500"
-              >
-                {recording ? (
-                  <Square size={16} />
-                ) : (
-                  <Circle size={16} />
-                )}
-
-                {recording
-                  ? "Stop & Download"
-                  : mode === "video"
-                    ? "Export Video"
-                    : "Record Webcam"}
-              </button>
-            )}
-
-            {fileName && (
-              <span className="text-xs text-neutral-500">
-                {fileName}
-              </span>
-            )}
-          </div>
+              {fileName && (
+                <span className="text-xs text-neutral-500">
+                  {fileName}
+                </span>
+              )}
+            </div>
+          )}
 
           {/* STATUS */}
           {status && (
